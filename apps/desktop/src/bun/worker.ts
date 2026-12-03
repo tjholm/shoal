@@ -1,4 +1,4 @@
-import { BunServices } from "@effect/platform-bun";
+import { BunCrypto, BunServices } from "@effect/platform-bun";
 import { IdentityStore } from "@shoal/client-core/identity";
 import { type BackendSnapshot, InferenceClient } from "@shoal/client-core/inference";
 import { canUnload } from "@shoal/client-core/inference/models";
@@ -68,7 +68,7 @@ export const startWorker = (
 			InferenceClient.layer(settings.backends),
 			IdentityStore.layer(store.dir, serverUrl),
 			Socket.layerWebSocketConstructorGlobal,
-		).pipe(Layer.provide(FetchHttpClient.layer), Layer.provideMerge(BunServices.layer));
+		).pipe(Layer.provide(FetchHttpClient.layer), Layer.provideMerge(Layer.mergeAll(BunServices.layer, BunCrypto.layerDigest)));
 
 		const program = Effect.gen(function* () {
 			const worker = yield* makeWorker({

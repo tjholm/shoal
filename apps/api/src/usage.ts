@@ -13,7 +13,8 @@ import { Database, type DatabaseError } from "@shoal/db/database";
 import * as schema from "@shoal/db/schema";
 import type { FinishReason, ModelTask } from "@shoal/protocol";
 import { and, desc, eq, gte, lt, type SQL, sql } from "drizzle-orm";
-import { Context, Crypto, Effect, Layer } from "effect";
+import { Context, Effect, Layer } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { newId } from "./workers/secrets";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -87,7 +88,7 @@ export class Usage extends Context.Service<
 		Usage,
 		Effect.gen(function* () {
 			const database = yield* Database;
-			const crypto = yield* Crypto.Crypto;
+			const random = yield* SecureRandom.SecureRandom;
 			const e = schema.usageEvent;
 			const promptTokens = sql<number>`COALESCE(SUM(${e.promptTokens}), 0)`;
 			const completionTokens = sql<number>`COALESCE(SUM(${e.completionTokens}), 0)`;
@@ -126,7 +127,7 @@ export class Usage extends Context.Service<
 
 			return Usage.of({
 				record: (usage) =>
-					newId(crypto).pipe(
+					newId(random).pipe(
 						Effect.flatMap((id) =>
 							database.query((db) => db.insert(e).values({ id, ...usage })),
 						),

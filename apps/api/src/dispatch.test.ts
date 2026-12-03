@@ -43,7 +43,7 @@ const withDispatcher = <A, E>(
 			return yield* test(yield* Dispatcher, written);
 		}).pipe(
 			Effect.scoped,
-			Effect.provide(Dispatcher.layer.pipe(Layer.provide([registry, usage, BunCrypto.layer]))),
+			Effect.provide(Dispatcher.layer.pipe(Layer.provide([registry, usage, BunCrypto.layerSecureRandom]))),
 		);
 	}).pipe(Effect.runPromise);
 

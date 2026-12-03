@@ -1,4 +1,4 @@
-import { NodeRuntime, NodeServices } from "@effect/platform-node";
+import { NodeCrypto, NodeRuntime, NodeServices } from "@effect/platform-node";
 import { Effect } from "effect";
 import { Command } from "effect/cli";
 import { workerCommand } from "./commands/worker";
@@ -13,6 +13,6 @@ Command.make("shoal").pipe(
 		version:
 			typeof __SHOAL_VERSION__ === "string" ? __SHOAL_VERSION__ : "dev",
 	}),
-	Effect.provide(NodeServices.layer),
+	Effect.provide([NodeServices.layer, NodeCrypto.layerDigest]),
 	NodeRuntime.runMain,
 );

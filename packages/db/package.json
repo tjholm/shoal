@@ -14,12 +14,12 @@
     "studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@effect/platform-node": "4.0.3",
-    "@effect/sql-pg": "4.0.3",
-    "drizzle-orm": "1.0.0-rc.5-5935859",
-    "effect": "4.0.3"
+    "@effect/platform-node": "4.2.0",
+    "@effect/sql-pg": "4.2.0",
+    "drizzle-orm": "1.0.0-rc.6",
+    "effect": "4.2.0"
   },
   "devDependencies": {
-    "drizzle-kit": "1.0.0-rc.5-5935859"
+    "drizzle-kit": "1.0.0-rc.6"
   }
 }
