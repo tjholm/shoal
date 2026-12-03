@@ -1,4 +1,5 @@
-import { Crypto, Effect } from "effect";
+import { Effect } from "effect";
+import { Digest, type SecureRandom } from "effect/crypto";
 import { Base64Url } from "effect/encoding";
 
 // Worker secrets are 32 random bytes, so a salted SHA-256 is already
@@ -9,27 +10,25 @@ const SALT_BYTES = 16;
 
 /** Worker secret generation and verification. Secrets are stored hashed, as
  *  `salt$hash`, so verification needs no separate salt column. */
-export const makeSecrets = (crypto: Crypto.Crypto) => {
-	// A platform without a working CSPRNG or SHA-256 can't run shoal at all,
-	// so those failures are defects rather than errors callers could handle.
-	const randomBytes = (length: number) =>
-		crypto.randomBytes(length).pipe(Effect.orDie);
-
+export const makeSecrets = (
+	random: SecureRandom.SecureRandom["Service"],
+	digests: Digest.Digest["Service"],
+) => {
 	const digest = (salt: Uint8Array, secret: string) => {
 		const secretBytes = new TextEncoder().encode(secret);
 		const combined = new Uint8Array(salt.length + secretBytes.length);
 		combined.set(salt, 0);
 		combined.set(secretBytes, salt.length);
-		return crypto
-			.digest("SHA-256", combined)
-			.pipe(Effect.map(Base64Url.encode), Effect.orDie);
+		return digests
+			.digest(Digest.sha256, combined)
+			.pipe(Effect.map(Base64Url.encode));
 	};
 
 	return {
-		generate: randomBytes(SECRET_BYTES).pipe(Effect.map(Base64Url.encode)),
+		generate: random.randomBytes(SECRET_BYTES).pipe(Effect.map(Base64Url.encode)),
 
 		hash: Effect.fnUntraced(function* (secret: string) {
-			const salt = yield* randomBytes(SALT_BYTES);
+			const salt = yield* random.randomBytes(SALT_BYTES);
 			return `${Base64Url.encode(salt)}$${yield* digest(salt, secret)}`;
 		}),
 
@@ -44,8 +43,8 @@ export const makeSecrets = (crypto: Crypto.Crypto) => {
 };
 
 /** A random v4 UUID, for row and job ids. */
-export const newId = (crypto: Crypto.Crypto) =>
-	crypto.randomUUIDv4().pipe(Effect.orDie);
+export const newId = (random: SecureRandom.SecureRandom["Service"]) =>
+	random.uuidV4();
 
 function timingSafeEqual(a: string, b: string): boolean {
 	if (a.length !== b.length) return false;

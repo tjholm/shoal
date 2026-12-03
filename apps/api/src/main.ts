@@ -23,7 +23,7 @@ const Domain = Dispatcher.layer.pipe(
 	Layer.provideMerge(Email.layer),
 	Layer.provideMerge(Database.layer),
 	Layer.provideMerge(ShoalConfig.layer),
-	Layer.provide([FetchHttpClient.layer, BunCrypto.layer]),
+	Layer.provide([FetchHttpClient.layer, BunCrypto.layerSecureRandom, BunCrypto.layerDigest]),
 );
 
 const Routes = Layer.mergeAll(

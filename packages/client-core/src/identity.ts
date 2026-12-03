@@ -1,6 +1,5 @@
 import {
 	Context,
-	Crypto,
 	Effect,
 	FileSystem,
 	Layer,
@@ -8,6 +7,7 @@ import {
 	Path,
 	Schema,
 } from "effect";
+import { Digest } from "effect/crypto";
 import { Hex } from "effect/encoding";
 
 export const WorkerIdentity = Schema.Struct({
@@ -58,10 +58,10 @@ export class IdentityStore extends Context.Service<
 			Effect.gen(function* () {
 				const fs = yield* FileSystem.FileSystem;
 				const path = yield* Path.Path;
-				const crypto = yield* Crypto.Crypto;
+				const digests = yield* Digest.Digest;
 
-				const digest = yield* crypto.digest(
-					"SHA-256",
+				const digest = yield* digests.digest(
+					Digest.sha256,
 					new TextEncoder().encode(serverUrl),
 				);
 				const file = path.join(

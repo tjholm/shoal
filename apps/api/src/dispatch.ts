@@ -12,7 +12,6 @@ import {
 	type Cause,
 	Clock,
 	Context,
-	Crypto,
 	Duration,
 	Effect,
 	Layer,
@@ -24,6 +23,7 @@ import {
 	type Scope,
 	Stream,
 } from "effect";
+import { SecureRandom } from "effect/crypto";
 import { Usage } from "./usage";
 import { WorkerRegistry } from "./workers/registry";
 import { newId } from "./workers/secrets";
@@ -184,7 +184,7 @@ export class Dispatcher extends Context.Service<
 			const registry = yield* WorkerRegistry;
 			const usage = yield* Usage;
 			const scope = yield* Effect.scope;
-			const crypto = yield* Crypto.Crypto;
+			const random = yield* SecureRandom.SecureRandom;
 			const jobs = new Map<string, Job>();
 			// Finished jobs whose usage is being written. They stay visible to
 			// `running` until it lands, so a client that sees a job go can rely
@@ -257,7 +257,7 @@ export class Dispatcher extends Context.Service<
 						return yield* new WorkersBusy(unavailable);
 				}
 				const worker = reservation.worker;
-				const jobId = yield* newId(crypto);
+				const jobId = yield* newId(random);
 				const events = yield* Queue.unbounded<JobEvent, JobFailed | Cause.Done>();
 				const job: Job = {
 					workerId: worker.workerId,

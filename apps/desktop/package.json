@@ -10,24 +10,24 @@
 		"build": "electrobun prepare && bun scripts/icon.ts && vite build && electrobun build --env=stable"
 	},
 	"dependencies": {
-		"@effect/platform-bun": "4.0.3",
+		"@effect/platform-bun": "4.2.0",
 		"@shoal/client-core": "workspace:*",
 		"@shoal/protocol": "workspace:*",
 		"@shoal/ui": "workspace:*",
-		"effect": "4.0.3",
-		"lucide-react": "^1.14.0",
-		"react": "^19.2.0",
-		"react-dom": "^19.2.0"
+		"effect": "4.2.0",
+		"lucide-react": "^1.86.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
 		"@resvg/resvg-js": "^2.6.2",
-		"@tailwindcss/vite": "^4.1.18",
-		"@types/react": "^19.2.0",
-		"@types/react-dom": "^19.2.0",
-		"@vitejs/plugin-react": "^6.0.1",
-		"concurrently": "^9.2.1",
-		"electrobun": "2.0.4",
-		"tailwindcss": "^4.1.18",
-		"vite": "^8.0.0"
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"concurrently": "^10.1.0",
+		"electrobun": "2.0.8",
+		"tailwindcss": "^4.3.5",
+		"vite": "^8.4.1"
 	}
 }

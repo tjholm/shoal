@@ -12,7 +12,6 @@ import { and, desc, eq } from "drizzle-orm";
 import {
 	Clock,
 	Context,
-	Crypto,
 	Effect,
 	Layer,
 	Option,
@@ -21,6 +20,7 @@ import {
 	type Scope,
 	Stream,
 } from "effect";
+import { Digest, SecureRandom } from "effect/crypto";
 import { makeSecrets, newId } from "./secrets";
 
 /** The server's end of a worker's socket. */
@@ -172,8 +172,8 @@ export class WorkerRegistry extends Context.Service<
 		WorkerRegistry,
 		Effect.gen(function* () {
 			const database = yield* Database;
-			const crypto = yield* Crypto.Crypto;
-			const secrets = makeSecrets(crypto);
+			const random = yield* SecureRandom.SecureRandom;
+			const secrets = makeSecrets(random, yield* Digest.Digest);
 			const workers = new Map<string, MutableWorker>();
 			const bus = yield* PubSub.unbounded<{
 				organizationId: string;
@@ -213,7 +213,7 @@ export class WorkerRegistry extends Context.Service<
 			const registerNew = Effect.fn("WorkerRegistry.registerNew")(function* (
 				options: RegisterOptions,
 			) {
-				const workerId = yield* newId(crypto);
+				const workerId = yield* newId(random);
 				const secret = yield* secrets.generate;
 				const secretHash = yield* secrets.hash(secret);
 				const now = new Date();
