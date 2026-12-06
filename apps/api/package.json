@@ -9,13 +9,13 @@
   },
   "dependencies": {
     "@better-auth/api-key": "^1.7.29",
-    "@effect/platform-bun": "4.2.0",
+    "@effect/platform-bun": "4.2.1",
     "@shoal/contracts": "workspace:*",
     "@shoal/db": "workspace:*",
     "@shoal/protocol": "workspace:*",
     "better-auth": "^1.7.29",
     "drizzle-orm": "1.0.0-rc.6",
-    "effect": "4.2.0",
+    "effect": "4.2.1",
     "pg": "^8.23.1"
   },
   "devDependencies": {

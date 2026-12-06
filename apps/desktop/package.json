@@ -10,12 +10,12 @@
 		"build": "electrobun prepare && bun scripts/icon.ts && vite build && electrobun build --env=stable"
 	},
 	"dependencies": {
-		"@effect/platform-bun": "4.2.0",
+		"@effect/platform-bun": "4.2.1",
 		"@shoal/client-core": "workspace:*",
 		"@shoal/protocol": "workspace:*",
 		"@shoal/ui": "workspace:*",
-		"effect": "4.2.0",
-		"lucide-react": "^1.86.0",
+		"effect": "4.2.1",
+		"lucide-react": "^1.88.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
 	},
