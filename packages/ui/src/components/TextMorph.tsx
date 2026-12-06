@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { classic, scale } from "torph";
 import { TextMorph as TorphTextMorph, type TextMorphProps } from "torph/react";
 
 const subscribeToVisibility = (onChange: () => void) => {
@@ -6,6 +7,9 @@ const subscribeToVisibility = (onChange: () => void) => {
 	return () => document.removeEventListener("visibilitychange", onChange);
 };
 const isVisible = () => !document.hidden;
+
+/** torph's default look plus the slight grow and shrink it had before 0.2. */
+const plugins = [classic(), scale()];
 
 /**
  * torph's TextMorph, animating only while the page is visible. Browsers
@@ -15,5 +19,5 @@ const isVisible = () => !document.hidden;
  */
 export function TextMorph(props: TextMorphProps) {
 	const visible = useSyncExternalStore(subscribeToVisibility, isVisible);
-	return <TorphTextMorph {...props} disabled={props.disabled || !visible} />;
+	return <TorphTextMorph plugins={plugins} {...props} disabled={props.disabled || !visible} />;
 }
