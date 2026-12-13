@@ -8,12 +8,12 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@better-auth/api-key": "^1.7.29",
+    "@better-auth/api-key": "^1.7.30",
     "@effect/platform-bun": "4.2.1",
     "@shoal/contracts": "workspace:*",
     "@shoal/db": "workspace:*",
     "@shoal/protocol": "workspace:*",
-    "better-auth": "^1.7.29",
+    "better-auth": "^1.7.30",
     "drizzle-orm": "1.0.0-rc.6",
     "effect": "4.2.1",
     "pg": "^8.23.1"
