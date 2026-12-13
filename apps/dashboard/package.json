@@ -15,7 +15,7 @@
     "check": "biome check"
   },
   "dependencies": {
-    "@better-auth/api-key": "^1.7.29",
+    "@better-auth/api-key": "^1.7.30",
     "@shoal/contracts": "workspace:*",
     "@shoal/protocol": "workspace:*",
     "@shoal/ui": "workspace:*",
@@ -24,13 +24,13 @@
     "@tanstack/react-db": "^0.1.96",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-form": "1.33.6",
-    "@tanstack/react-query": "^5.108.6",
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-router-devtools": "1.167.5",
     "@tanstack/router-plugin": "^1.170.1",
-    "better-auth": "^1.7.29",
+    "better-auth": "^1.7.30",
     "effect": "4.2.1",
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
@@ -38,17 +38,17 @@
     "uuid": "14.0.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@tanstack/devtools-vite": "0.8.7",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
 }

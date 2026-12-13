@@ -15,7 +15,7 @@
 		"@shoal/protocol": "workspace:*",
 		"@shoal/ui": "workspace:*",
 		"effect": "4.2.1",
-		"lucide-react": "^1.88.0",
+		"lucide-react": "^1.91.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1"
 	},
@@ -28,6 +28,6 @@
 		"concurrently": "^10.1.0",
 		"electrobun": "2.0.8",
 		"tailwindcss": "^4.3.5",
-		"vite": "^8.4.1"
+		"vite": "^8.4.2"
 	}
 }
